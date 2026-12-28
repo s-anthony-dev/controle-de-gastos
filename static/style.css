@@ -1,12 +1,14 @@
 /* Variáveis: troque a cor aqui e muda no site inteiro */
-:root {
-    --fundo: #f1f3f8;
-    --texto: #2b2d42;
-    --principal: #4a4e8f;
-    --destaque: #6c70b8;
-    --borda: #d8dbe8;
-    --sucesso: #2e7d4f;
-    --erro: #b3261e;
+@media (prefers-color-scheme: dark){
+    :root {
+        --fundo: #353b4c;
+        --texto: #abaabb;
+        --principal: #2f2f41;
+        --destaque: #3d4071;
+        --borda: #6b6b6b;
+        --sucesso: #095e2c;
+        --erro: #6b0c07;
+    }
 }
 
 * { box-sizing: border-box; }
@@ -40,15 +42,21 @@ main {
     padding: 0 16px;
 }
 
+a{
+    background: var(--destaque);
+    border-radius: 6px;
+    padding: 5px 12px;
+    color: var(--texto);
+}
 .cartao {
-    background: white;
+    background: var(--principal);
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     border-top: 6px solid var(--destaque);
     padding: 20px 24px;
 }
 
-h1 { margin-top: 0; color: var(--principal); }
+h1 { margin-top: 0; color: var(--texto); }
 
 /* Formulário */
 label { display: block; font-weight: 600; margin-top: 12px; }
