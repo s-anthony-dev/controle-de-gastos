@@ -7,7 +7,7 @@ app = Flask(__name__)
 app.secret_key = "troque-esta-chave"  # o flash() guarda a mensagem num cookie assinado com esta chave
 
 BANCO = "gastos.db"
-CATEGORIAS = ["Alimentação", "Transporte", "Lazer", "Estudos", "Outros"]
+CATEGORIAS = ["Alimentação", "Transporte", "Lazer", "Estudos", "Saúde", "Outros"]
 
 
 def conectar():
