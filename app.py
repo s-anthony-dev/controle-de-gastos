@@ -65,11 +65,13 @@ def cadastrar_gasto():
 # GET /gastos  -> busca tudo no banco e mostra numa tabela
 @app.route("/gastos")
 def listar_gastos():
+    busca = request.args.get("busca", "")
+
     with conectar() as con:
-        gastos = con.execute("SELECT * FROM gastos ORDER BY data DESC, id DESC").fetchall()
+        gastos = con.execute("SELECT * FROM gastos where descricao Like ? ORDER BY data DESC, id DESC",(f"%{busca}%",)).fetchall()
 
     total = sum(g["valor"] for g in gastos)
-    return render_template("gastos.html", gastos=gastos, total=total)
+    return render_template("gastos.html", gastos=gastos, total=total, busca=busca)
 
 
 criar_tabela()

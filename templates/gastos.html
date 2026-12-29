@@ -6,7 +6,20 @@
 <section class="cartao">
     <h1>Meus gastos</h1>
 
+    <form method="GET" action="/gastos">
+        <input
+            type="text"
+            name="busca"
+            placeholder="Pesquisar gasto..."
+            value="{{ busca }}"
+        >
+
+        <button type="submit">Buscar</button>
+    </form>
+
+
     {% if gastos %}
+    <br>
         <table>
             <thead>
                 <tr>
