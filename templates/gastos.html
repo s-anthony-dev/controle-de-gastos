@@ -31,7 +31,7 @@
             </thead>
             <tbody>
                 {% for gasto in gastos %}
-                <tr>
+                <tr {% if gasto == maior_gasto %}class="maior_gasto"{% endif %}>
                     <td>{{ gasto["data"].split("-") | reverse | join("/") }}</td>
                     <td>{{ gasto["descricao"] }}</td>
                     <td><span class="categoria {{ gasto['categoria'] }}">{{ gasto["categoria"] }}</span></td>

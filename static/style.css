@@ -132,3 +132,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     text-align: center;
     padding: 8px;
 }
+
+.maior_gasto {
+    background-color: #cb7272;
+}

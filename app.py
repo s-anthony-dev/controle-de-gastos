@@ -71,7 +71,9 @@ def listar_gastos():
         gastos = con.execute("SELECT * FROM gastos where descricao Like ? ORDER BY data DESC, id DESC",(f"%{busca}%",)).fetchall()
 
     total = sum(g["valor"] for g in gastos)
-    return render_template("gastos.html", gastos=gastos, total=total, busca=busca)
+
+    maior_gasto = max(gastos, key=lambda g: g["valor"]) if gastos else None
+    return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto)
 
 
 criar_tabela()
