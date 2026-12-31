@@ -73,7 +73,10 @@ def listar_gastos():
     total = sum(g["valor"] for g in gastos)
 
     maior_gasto = max(gastos, key=lambda g: g["valor"]) if gastos else None
-    return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto)
+
+    total_por_categoria = con.execute ('''SELECT categoria, SUM(valor) As total FROM gastos GROUP BY categoria''').fetchall()
+
+    return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto, total_por_categoria=total_por_categoria)
 
 
 criar_tabela()

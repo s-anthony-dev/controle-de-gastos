@@ -46,6 +46,17 @@
                 </tr>
             </tfoot>
         </table>
+
+        <h2>Total por categoria</h2>
+<hr>
+{% for item in total_por_categoria %}
+<table>
+    <tr>
+        <td>{{ item["categoria"] }}</td>
+        <td>R$ {{ "%.2f"|format(item["total"]) }}</td>
+    </tr>
+</table>
+{% endfor %}
     {% else %}
         <p class="vazio">Nenhum gasto ainda. <a href="{{ url_for('inicio') }}">Cadastre o primeiro!</a></p>
     {% endif %}
