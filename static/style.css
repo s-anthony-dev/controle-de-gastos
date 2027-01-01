@@ -144,3 +144,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
     background-color: var(--principal);
     border-top: 6px solid var(--destaque);
 }
+.dentro_limite {
+    color: #4fa04f;
+}
+.fora_limite {
+    color: #d15454;
+}

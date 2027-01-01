@@ -21,13 +21,13 @@
 
     {% if total_mes > limite_mensal %}
 
-        <p class="aviso-limite">
+        <p class="fora_limite">
             Atenção! Você ultrapassou seu limite mensal! (R$ {{ "%.2f" | format(limite_mensal) }})
         </p>
 
     {% else %}
 
-        <p>
+        <p class="dentro_limite">
             Você ainda está dentro do seu limite mensal! (R$ {{ "%.2f" | format(limite_mensal) }})
         </p>
 
