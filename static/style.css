@@ -136,3 +136,11 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 .maior_gasto {
     background-color: #cb7272;
 }
+
+.limite-container {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: var(--principal);
+    border-top: 6px solid var(--destaque);
+}

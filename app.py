@@ -27,7 +27,17 @@ def criar_tabela():
                 data      TEXT    NOT NULL
             )
         """)
+        con.execute("""
+    CREATE TABLE IF NOT EXISTS configuracoes (
+        id INTEGER PRIMARY KEY,
+        limite_mensal REAL NOT NULL DEFAULT 0
+            )
+        """)
 
+        con.execute("""
+    INSERT OR IGNORE INTO configuracoes (id, limite_mensal)
+    VALUES (1, 0)
+    """)
 
 # GET /  -> mostra o formulário para cadastrar um gasto
 @app.route("/")
@@ -61,7 +71,7 @@ def cadastrar_gasto():
     flash(f"Gasto '{descricao}' cadastrado!", "sucesso")
     return redirect(url_for("listar_gastos"))
 
-
+#--------------------------
 # GET /gastos  -> busca tudo no banco e mostra numa tabela
 @app.route("/gastos")
 def listar_gastos():
@@ -70,14 +80,31 @@ def listar_gastos():
     with conectar() as con:
         gastos = con.execute("SELECT * FROM gastos where descricao Like ? ORDER BY data DESC, id DESC",(f"%{busca}%",)).fetchall()
 
+        gastos = con.execute("""
+        SELECT * FROM gastos
+    """).fetchall()
+
+        configuracao = con.execute("""
+        SELECT limite_mensal
+        FROM configuracoes
+        WHERE id = 1
+    """).fetchone()
+
+        total_mes = con.execute("""
+        SELECT COALESCE(SUM(valor), 0)
+        FROM gastos
+        WHERE strftime('%Y-%m', data) =
+              strftime('%Y-%m', 'now', 'localtime')
+    """).fetchone()[0]
+
     total = sum(g["valor"] for g in gastos)
 
     maior_gasto = max(gastos, key=lambda g: g["valor"]) if gastos else None
 
     total_por_categoria = con.execute ('''SELECT categoria, SUM(valor) As total FROM gastos GROUP BY categoria''').fetchall()
 
-    return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto, total_por_categoria=total_por_categoria)
-
+    return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto, total_por_categoria=total_por_categoria, limite_mensal=configuracao["limite_mensal"] if configuracao else 0, total_mes=total_mes)
+#---------------------------
 @app.route("/gastos/<int:id>/excluir", methods=["POST"])
 def excluir_gasto(id):
     conexao = sqlite3.connect(BANCO)
@@ -89,6 +116,33 @@ def excluir_gasto(id):
     conexao.close()
 
     flash("Gasto excluído com sucesso!")
+
+    return redirect(url_for("listar_gastos"))
+
+
+#rota para edição do limite de gastos
+@app.route("/limite", methods=["POST"])
+def atualizar_limite():
+    limite = request.form.get("limite_mensal")
+
+    try:
+        limite = float(limite.replace(",", "."))
+    except (ValueError, AttributeError):
+        flash("Informe um limite válido.", "erro")
+        return redirect(url_for("listar_gastos"))
+
+    if limite < 0:
+        flash("O limite não pode ser negativo.", "erro")
+        return redirect(url_for("listar_gastos"))
+
+    with conectar() as con:
+        con.execute("""
+            UPDATE configuracoes
+            SET limite_mensal = ?
+            WHERE id = 1
+        """, (limite,))
+
+    flash("Limite atualizado com sucesso!", "sucesso")
 
     return redirect(url_for("listar_gastos"))
 
