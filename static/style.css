@@ -91,7 +91,7 @@ table {
 }
 
 th, td {
-    padding: 10px 8px;
+    padding: 10px 20px;
     text-align: left;
     border-bottom: 1px solid var(--borda);
 }
@@ -100,7 +100,7 @@ th { background: var(--fundo); }
 tbody tr:hover { background: #f7f8fc; }
 tfoot td { font-weight: 700; border-bottom: 0; }
 
-.numero { text-align: right; white-space: nowrap; }
+.numero { text-align: left; white-space: nowrap; }
 
 .categoria.Alimentação { color: #ffe100; }
 .categoria.Transporte { color: #ff0000; }

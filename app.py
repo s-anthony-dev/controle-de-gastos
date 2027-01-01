@@ -78,6 +78,19 @@ def listar_gastos():
 
     return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto, total_por_categoria=total_por_categoria)
 
+@app.route("/gastos/<int:id>/excluir", methods=["POST"])
+def excluir_gasto(id):
+    conexao = sqlite3.connect(BANCO)
+    cursor = conexao.cursor()
+
+    cursor.execute("DELETE FROM gastos WHERE id = ?", (id,))
+
+    conexao.commit()
+    conexao.close()
+
+    flash("Gasto excluído com sucesso!")
+
+    return redirect(url_for("listar_gastos"))
 
 criar_tabela()
 
