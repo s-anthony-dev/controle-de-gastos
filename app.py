@@ -146,6 +146,46 @@ def atualizar_limite():
 
     return redirect(url_for("listar_gastos"))
 
+#Rotas destinadas para update
+        
+#get que acessa os dados do gasto e mostra na tela de edição
+@app.route("/gastos/<int:id>/editar", methods=["GET"])
+def editar_gasto(id):
+    
+    with conectar() as con:
+        gasto = con.execute("""
+                SELECT * FROM gastos
+                WHERE id = ?
+            """, (id,)).fetchone()
+    
+        if gasto is None:
+            flash("Gasto não encontrado.", "erro")
+            return redirect(url_for("inicio"))
+    
+        return render_template("editar_gasto.html", gasto=gasto)
+#post que recebe os dados editados e atualiza no banco
+@app.route("/gastos/<int:id>/editar", methods=["POST"])
+def salvar_edicao(id):
+
+    descricao = request.form["descricao"]
+    categoria = request.form["categoria"]
+    valor = float(request.form["valor"])
+    data = request.form["data"]
+
+    with conectar() as con:
+        con.execute("""
+            UPDATE gastos
+            SET descricao = ?,
+                categoria = ?,
+                valor = ?,
+                data = ?
+            WHERE id = ?
+        """, (descricao, categoria, valor, data, id))
+
+    flash("Gasto atualizado com sucesso!", "sucesso")
+
+    return redirect(url_for("inicio"))
+
 criar_tabela()
 
 if __name__ == "__main__":

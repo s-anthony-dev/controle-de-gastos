@@ -60,11 +60,12 @@
     <div class="acoes">
         <div class="excluir">
         <form method="post" action="/gastos/{{ gasto['id'] }}/excluir">
-        <button type="submit">Excluir</button>
+        <button type="submit">Excluir</button></form>
         </div>
 
-        <div class="editar"><form method="post" action="/gastos/{{ gasto['id'] }}/editar">
+        <div class="editar"><form method="get" action="{{ url_for('editar_gasto', id=gasto['id']) }}">
         <button type="submit">Editar</button>
+        </form>
         </div>
     </div>
 </td>
