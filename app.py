@@ -160,7 +160,7 @@ def editar_gasto(id):
     
         if gasto is None:
             flash("Gasto não encontrado.", "erro")
-            return redirect(url_for("inicio"))
+            return redirect(url_for("listar_gastos"))
     
         return render_template("editar_gasto.html", gasto=gasto)
 #post que recebe os dados editados e atualiza no banco
@@ -184,7 +184,7 @@ def salvar_edicao(id):
 
     flash("Gasto atualizado com sucesso!", "sucesso")
 
-    return redirect(url_for("inicio"))
+    return redirect(url_for("listar_gastos"))
 
 criar_tabela()
 
