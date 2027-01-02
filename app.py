@@ -74,36 +74,66 @@ def cadastrar_gasto():
 #--------------------------
 # GET /gastos  -> busca tudo no banco e mostra numa tabela
 @app.route("/gastos")
+
 def listar_gastos():
     busca = request.args.get("busca", "")
+    categoria = request.args.get("categoria", "")
+
+    sql = """
+        SELECT * FROM gastos
+        WHERE descricao LIKE ?
+    """
+
+    parametros = [f"%{busca}%"]
+
+    if categoria:
+        sql += " AND categoria = ?"
+        parametros.append(categoria)
+
+    sql += " ORDER BY data DESC, id DESC"
 
     with conectar() as con:
-        gastos = con.execute("SELECT * FROM gastos where descricao Like ? ORDER BY data DESC, id DESC",(f"%{busca}%",)).fetchall()
 
-        gastos = con.execute("""
-        SELECT * FROM gastos
-    """).fetchall()
+        gastos = con.execute(sql, parametros).fetchall()
 
         configuracao = con.execute("""
-        SELECT limite_mensal
-        FROM configuracoes
-        WHERE id = 1
-    """).fetchone()
+            SELECT limite_mensal
+            FROM configuracoes
+            WHERE id = 1
+        """).fetchone()
 
         total_mes = con.execute("""
-        SELECT COALESCE(SUM(valor), 0)
-        FROM gastos
-        WHERE strftime('%Y-%m', data) =
-              strftime('%Y-%m', 'now', 'localtime')
-    """).fetchone()[0]
+            SELECT COALESCE(SUM(valor), 0)
+            FROM gastos
+            WHERE strftime('%Y-%m', data) =
+                  strftime('%Y-%m', 'now', 'localtime')
+        """).fetchone()[0]
+
+        total_por_categoria = con.execute("""
+            SELECT categoria, SUM(valor) AS total
+            FROM gastos
+            GROUP BY categoria
+        """).fetchall()
 
     total = sum(g["valor"] for g in gastos)
 
-    maior_gasto = max(gastos, key=lambda g: g["valor"]) if gastos else None
+    maior_gasto = max(
+        gastos, key=lambda g: g["valor"]
+    ) if gastos else None
 
-    total_por_categoria = con.execute ('''SELECT categoria, SUM(valor) As total FROM gastos GROUP BY categoria''').fetchall()
+    return render_template(
+        "gastos.html",
+        gastos=gastos,
+        total=total,
+        busca=busca,
+        maior_gasto=maior_gasto,
+        categorias=CATEGORIAS,
+        categoria=categoria,
+        total_por_categoria=total_por_categoria,
+        limite_mensal=configuracao["limite_mensal"] if configuracao else 0,
+        total_mes=total_mes
+    )
 
-    return render_template("gastos.html", gastos=gastos, total=total, busca=busca, maior_gasto=maior_gasto, total_por_categoria=total_por_categoria, limite_mensal=configuracao["limite_mensal"] if configuracao else 0, total_mes=total_mes)
 #---------------------------
 @app.route("/gastos/<int:id>/excluir", methods=["POST"])
 def excluir_gasto(id):
