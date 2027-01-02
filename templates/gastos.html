@@ -57,9 +57,16 @@
                     <td class="numero">R$ {{ "%.2f" | format(gasto["valor"]) }}</td>
                     
 <td>
-    <form method="post" action="/gastos/{{ gasto['id'] }}/excluir">
-    <button type="submit">Excluir</button>
-    </form>
+    <div class="acoes">
+        <div class="excluir">
+        <form method="post" action="/gastos/{{ gasto['id'] }}/excluir">
+        <button type="submit">Excluir</button>
+        </div>
+
+        <div class="editar"><form method="post" action="/gastos/{{ gasto['id'] }}/editar">
+        <button type="submit">Editar</button>
+        </div>
+    </div>
 </td>
                 </tr>
                 {% endfor %}

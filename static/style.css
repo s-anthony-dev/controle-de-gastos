@@ -122,7 +122,7 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 .vazio { color: #666; }
 
 /* Em telas pequenas a tabela ganha rolagem lateral em vez de quebrar a página */
-@media (max-width: 560px) {
+@media (max-width: 700px) {
     .cartao { overflow-x: auto; }
 }
 
@@ -149,4 +149,9 @@ tfoot td { font-weight: 700; border-bottom: 0; }
 }
 .fora_limite {
     color: #d15454;
+}
+
+.acoes{
+    display: flex;
+    gap: 10px;
 }
